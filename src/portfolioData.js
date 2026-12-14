@@ -1,6 +1,6 @@
 export const pm = {
   name: "Ankita Singh",
-  titles: ["MERN Stack Developer", "Frontend Developer", "Computer Science Engineering Student"],
+  titles: ["MERN Stack Developer", "Frontend Developer", "Web Developer", "Computer Science Engineering Student"],
   location: "Gorakhpur, Uttar Pradesh, India",
   email: "singhankit919869@gmail.com",
   phone: "+91-9005614426",
@@ -12,7 +12,7 @@ export const mm = [
     degree: "B.Tech in Computer Science and Engineering",
     duration: "2022 – 2026",
     institution: "Dr. A.P.J. Abdul Kalam Technical University, Lucknow",
-    description: "Pursuing Bachelor of Technology with focus on core Computer Science courses, Algorithms, Database Management, and Web Development. (CGPA: 8.15 / 10.0)"
+    description: "Completed Bachelor of Technology with focus on core Computer Science courses, Algorithms, Database Management, and Web Development. (CGPA: 8.09 / 10.0)"
   },
   {
     degree: "Intermediate (Class XII)",

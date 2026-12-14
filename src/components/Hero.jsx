@@ -43,7 +43,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-lg sm:text-xl font-medium text-text-300 max-w-2xl mx-auto mb-8 h-12"
+          className="text-lg sm:text-xl font-medium text-text-300 max-w-2xl mx-auto mb-8 min-h-12"
         >
           {pm.titles.join("  •  ")}
         </motion.p>
