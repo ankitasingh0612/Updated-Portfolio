@@ -49,8 +49,8 @@ export default function Navbar({ theme, setTheme }) {
             onClick={(e) => handleNavClick(e, "#home")}
             className="text-lg font-bold tracking-tight hover:opacity-80 transition-opacity flex items-center gap-1.5"
           >
-            <span className="text-primary font-extrabold">AS</span>
-            <span className="font-semibold text-text-100">ANKITA SINGH</span>
+            {/* <span className="text-primary font-extrabold">AS</span> */}
+            <span className="font-semibold text-text-100">〈AS〉</span>
           </a>
 
           {/* Desktop Nav Items */}

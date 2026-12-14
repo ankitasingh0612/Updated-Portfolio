@@ -56,7 +56,7 @@ export default function Hero() {
           className="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto mb-10"
         >
           <span className="px-3.5 py-1.5 rounded-xl glass border-primary/20 text-xs font-semibold text-text-200 flex items-center gap-1.5">
-            🎓 <strong className="text-primary">8.15 / 10</strong> CGPA
+            🎓 <strong className="text-primary">8.09 / 10</strong> CGPA
           </span>
           <span className="px-3.5 py-1.5 rounded-xl glass border-violet/20 text-xs font-semibold text-text-200 flex items-center gap-1.5">
             💻 <strong className="text-violet">MERN & Python</strong> Stack
