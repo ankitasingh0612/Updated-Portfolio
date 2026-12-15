@@ -4,7 +4,7 @@ export const pm = {
   location: "Gorakhpur, Uttar Pradesh, India",
   email: "singhankit919869@gmail.com",
   phone: "+91-9005614426",
-  summary: "Computer Science Engineering student with hands-on experience in MERN Stack and Python development. Skilled in building responsive web applications and RESTful APIs. Seeking an entry-level Full Stack or Frontend Developer role."
+  summary: "Computer Science Engineering graduate with hands-on experience in MERN Stack and Python development. Skilled in building responsive web applications and RESTful APIs. Seeking an entry-level Full Stack or Frontend Developer role."
 };
 
 export const mm = [
@@ -55,6 +55,10 @@ export const gm = [
   {
     id: 1,
     title: "Real Estate Website",
+    subtitle: "Quirex — Property Listing & Buying Platform",
+    year: "2025",
+    category: "Full-Stack MERN",
+    previewLabel: "real-estate-updated-sepia.vercel.app",
     description: "A full-featured MERN stack real estate platform (Quirex) designed to facilitate property listings, browsing, and purchases. Integrates custom role-based routing (Admin/User), AOS animation libraries, and structured data flow.",
     features: [
       "Role-Based Authentication: Complete split experience with custom layouts and features for guest visitors, standard users (buyers), and administrators",
@@ -72,6 +76,10 @@ export const gm = [
   {
     id: 2,
     title: "News Portal Website",
+    subtitle: "NewsTrack — Multi-Category News & Moderation Platform",
+    year: "2025",
+    category: "Full-Stack MERN",
+    previewLabel: "news-portal-delta-ashen.vercel.app",
     description: "A modern, full-stack news distribution platform (NewsTrack) featuring real-time news updates, location filters, and a content administration dashboard.",
     features: [
       "Categorized Browsing: News posts categorized dynamically into Sports, Technology, Crime, Politics, Health, and other domains",
@@ -107,30 +115,35 @@ export const vm = [
     title: "Workshop on Networking Fundamentals",
     organizer: "Internal Event",
     year: "2025",
+    category: "Technical",
     description: "Covered comprehensive IP addressing, routing protocols, subnetting, and networking fundamentals."
   },
   {
     title: "MERN Stack Projects Builder",
     organizer: "Self-Initiatives",
     year: "2025",
+    category: "Projects",
     description: "Built multiple academic and personal full-stack platforms exploring state management and API integration."
   },
   {
     title: "Coding Contests & Hackathons",
     organizer: "Hackathons",
     year: "2024 - 2025",
+    category: "Competition",
     description: "Actively participated in competitive programming and collaborative software hackathons."
   },
   {
     title: "Coding & Programming Course",
     organizer: "Samsung Innovation Campus",
     year: "2025",
+    category: "Certification",
     description: "Participated in the Samsung Innovation Campus Coding & Programming Course, focusing on standard coding principles, algorithm design, and programming techniques."
   },
   {
     title: "State & Zonal Level Kho-Kho Championship",
     organizer: "Sports Championship",
     year: "2024",
+    category: "Extracurricular",
     description: "Represented at Zonal and State level Kho-Kho championships, illustrating teamwork, agility, and sportsmanship."
   }
 ];
@@ -139,13 +152,19 @@ export const ym = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
-  { name: "Resumes", href: "#resumes" },
   { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
-  { name: "Certifications", href: "#certifications" },
   { name: "Education", href: "#education" },
-  { name: "Achievements", href: "#achievements" },
   { name: "Contact", href: "#contact" }
+];
+
+export const softSkills = [
+  "Problem Solving",
+  "Teamwork",
+  "Quick Learning",
+  "Adaptability",
+  "Time Management",
+  "REST API Design"
 ];
 
 export const bm = {

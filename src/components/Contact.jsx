@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageSquare, Copy, Check } from "lucide-react";
 import { pm, bm } from "../portfolioData";
 
-export default function Contact() {
+export default function Contact({ onNotify }) {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -11,13 +10,17 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // In a real portfolio, this would hook to a service like Web3Forms, EmailJS, Formspree etc.
-    // For now we'll simulate a nice loader or thank you message.
+    const subject = encodeURIComponent(formData.subject || `Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:${bm.email}?subject=${subject}&body=${body}`;
+    onNotify?.("Opening your email app...");
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
       setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 4000);
+    }, 4500);
   };
 
   const handleChange = (e) => {
@@ -27,13 +30,13 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 border-t border-surface-600/10">
       <div className="max-w-6xl mx-auto px-5">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-primary font-bold text-xs uppercase tracking-wider block mb-2">Get In Touch</span>
-          <h2 className="text-3xl font-extrabold text-text-100 tracking-tight mb-4">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="section-eyebrow mb-3">Get In Touch</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-text-100 tracking-tight mb-3">
             Let's Collaborate on Something Great!
           </h2>
           <p className="text-text-400 text-sm">
-            Feel free to contact me for roles, collaborations, or simply to say hello.
+            Feel free to reach out for software development roles, internships, or project collaborations.
           </p>
         </div>
 
@@ -59,6 +62,7 @@ export default function Contact() {
                 onClick={() => {
                   navigator.clipboard.writeText(pm.email);
                   setCopiedEmail(true);
+                  onNotify?.("Email copied to clipboard!");
                   setTimeout(() => setCopiedEmail(false), 2000);
                 }}
                 className="p-2 rounded-xl glass border-surface-500/20 text-text-300 hover:text-primary transition-all duration-200 cursor-pointer flex-shrink-0"
@@ -87,6 +91,7 @@ export default function Contact() {
                 onClick={() => {
                   navigator.clipboard.writeText(pm.phone);
                   setCopiedPhone(true);
+                  onNotify?.("Phone number copied to clipboard!");
                   setTimeout(() => setCopiedPhone(false), 2000);
                 }}
                 className="p-2 rounded-xl glass border-surface-500/20 text-text-300 hover:text-primary transition-all duration-200 cursor-pointer flex-shrink-0"
@@ -177,7 +182,7 @@ export default function Contact() {
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary-light transition-all duration-200 shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   {submitted ? (
-                    "Thank You! Message Sent Successfully"
+                    "Opening Your Email App — Thank You!"
                   ) : (
                     <>
                       Send Message <Send size={15} />

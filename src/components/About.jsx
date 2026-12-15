@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { User, MapPin, Mail, Phone, ChevronRight } from "lucide-react";
-import { pm, bm } from "../portfolioData";
+import { User, MapPin, CheckCircle2 } from "lucide-react";
+import { pm } from "../portfolioData";
 
 export default function About() {
   const containerVariants = {
@@ -18,7 +18,8 @@ export default function About() {
   };
 
   const quickFacts = [
-    { label: "Role", value: "Full Stack & Frontend Developer" },
+    { label: "Role", value: "MERN Stack & Frontend Developer" },
+    { label: "Degree", value: "B.Tech CSE (8.09 / 10 CGPA)" },
     { label: "Location", value: pm.location },
     { label: "Email", value: pm.email, isLink: true, href: `mailto:${pm.email}` },
     { label: "Phone", value: pm.phone, isLink: true, href: `tel:${pm.phone}` }
@@ -43,23 +44,23 @@ export default function About() {
           {/* Header & Bio Column */}
           <div className="lg:col-span-7 space-y-6">
             <motion.div variants={itemVariants}>
-              <span className="text-primary font-bold text-xs uppercase tracking-wider block mb-2">About Me</span>
-              <h2 className="text-3xl font-extrabold text-text-100 tracking-tight">
+              <span className="section-eyebrow mb-3">About Me</span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-text-100 tracking-tight leading-tight">
                 Computer Science Graduate with Hands-on MERN & Python Experience
               </h2>
             </motion.div>
-            
-            <motion.p variants={itemVariants} className="text-text-4xl text-text-300 leading-relaxed">
-              I am a passionate software engineering student specializing in full-stack web architectures. With a strong theoretical background from my B.Tech studies and direct hands-on project creation, I specialize in engineering clean, modular frontends with React, scalable backends with Node/Express, and robust data integration using SQL and NoSQL databases.
+
+            <motion.p variants={itemVariants} className="text-sm sm:text-base text-text-300 leading-relaxed">
+              I am a passionate Computer Science Engineering graduate specializing in full-stack web architectures. Backed by a strong academic foundation from my B.Tech studies and hands-on project development, I focus on engineering clean, modular frontends with React, scalable backends with Node.js and Express, and reliable data layers using MongoDB and MySQL.
             </motion.p>
-            
-            <motion.div variants={itemVariants} className="space-y-3">
-              <h3 className="text-lg font-bold text-text-100">Key Strengths</h3>
+
+            <motion.div variants={itemVariants} className="space-y-3 pt-1">
+              <h3 className="text-sm font-bold text-text-100 uppercase tracking-wider">Key Strengths</h3>
               <ul className="space-y-2.5">
                 {strengths.map((str, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-text-300 text-sm">
-                    <span className="mt-1 flex-shrink-0 text-primary">
-                      <ChevronRight size={16} />
+                    <span className="mt-0.5 flex-shrink-0 text-primary">
+                      <CheckCircle2 size={16} />
                     </span>
                     <span>{str}</span>
                   </li>
@@ -74,34 +75,37 @@ export default function About() {
             className="lg:col-span-5 glass-card p-6 sm:p-8 rounded-2xl border-surface-500/20"
           >
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-surface-600/10">
-              <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                <User size={20} />
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
+                <User size={19} />
               </div>
-              <h3 className="text-lg font-bold text-text-100">Contact & Quick Facts</h3>
+              <div>
+                <h3 className="text-base font-bold text-text-100">Profile & Quick Facts</h3>
+                <p className="text-xs text-text-400">Snapshot & direct details</p>
+              </div>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               {quickFacts.map((fact, idx) => (
-                <div key={idx} className="space-y-1">
-                  <span className="text-xs text-text-500 uppercase tracking-wider">{fact.label}</span>
+                <div key={idx} className="flex flex-col gap-0.5 pb-3 border-b border-surface-600/10 last:border-b-0 last:pb-0">
+                  <span className="text-[11px] font-semibold text-text-500 uppercase tracking-wider">{fact.label}</span>
                   <div>
                     {fact.isLink ? (
                       <a
                         href={fact.href}
-                        className="text-sm font-semibold text-text-200 hover:text-primary transition-colors underline underline-offset-4 decoration-surface-500/50"
+                        className="text-sm font-semibold text-text-100 hover:text-primary transition-colors underline underline-offset-4 decoration-surface-500/50 break-all"
                       >
                         {fact.value}
                       </a>
                     ) : (
-                      <span className="text-sm font-semibold text-text-200">{fact.value}</span>
+                      <span className="text-sm font-semibold text-text-100">{fact.value}</span>
                     )}
                   </div>
                 </div>
               ))}
 
-              <div className="pt-4 flex items-center gap-3">
-                <MapPin className="text-primary" size={18} />
-                <span className="text-xs text-text-400">Open to relocations and remote frameworks.</span>
+              <div className="pt-2 flex items-center gap-2.5 text-text-400">
+                <MapPin className="text-primary flex-shrink-0" size={16} />
+                <span className="text-xs">Open to full-time roles, relocation, and remote work.</span>
               </div>
             </div>
           </motion.div>

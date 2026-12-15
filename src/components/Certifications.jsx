@@ -48,11 +48,11 @@ export default function Certifications() {
   return (
     <section id="certifications" className="py-20 border-t border-surface-600/10 bg-surface-800/10">
       <div className="max-w-6xl mx-auto px-5">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-primary font-bold text-xs uppercase tracking-wider block mb-2 font-mono">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="section-eyebrow mb-3">
             Verified Credentials
           </span>
-          <h2 className="text-3xl font-extrabold text-text-100 tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-text-100 tracking-tight mb-3">
             Certifications & Training
           </h2>
           <p className="text-text-400 text-sm">

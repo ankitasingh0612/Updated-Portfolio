@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Star, X, Check } from "lucide-react";
+import { ExternalLink, Star, X, Check, Globe } from "lucide-react";
 import { Github } from "./Icons";
 import { gm } from "../portfolioData";
 
@@ -46,6 +46,15 @@ function NodeIcon() {
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null);
 
+  useEffect(() => {
+    if (!activeProject) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setActiveProject(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeProject]);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -62,11 +71,14 @@ export default function Projects() {
   return (
     <section id="projects" className="py-20 border-t border-surface-600/10">
       <div className="max-w-5xl mx-auto px-5">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-primary font-bold text-xs uppercase tracking-wider block mb-2">Featured Projects</span>
-          <h2 className="text-3xl font-extrabold text-text-100 tracking-tight mb-4">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="section-eyebrow mb-3">Featured Projects</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-text-100 tracking-tight mb-3">
             Real-world websites I've designed and built
           </h2>
+          <p className="text-text-400 text-sm">
+            Production-ready full-stack web applications featuring authentication, role-based access, and responsive UI.
+          </p>
         </div>
 
         <motion.div
@@ -83,40 +95,104 @@ export default function Projects() {
               className="glass-card p-6 sm:p-8 rounded-3xl border border-surface-500/10 flex flex-col justify-between"
             >
               {/* Card Header Row */}
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 {/* Tech Icons badges */}
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20" title="MongoDB">
                     <MongoIcon />
                   </div>
-                  <div className="w-9 h-9 rounded-xl bg-gray-500/10 flex items-center justify-center border border-gray-500/20">
+                  <div className="w-9 h-9 rounded-xl bg-gray-500/10 flex items-center justify-center border border-gray-500/20" title="Express.js">
                     <ExpressIcon />
                   </div>
-                  <div className="w-9 h-9 rounded-xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
+                  <div className="w-9 h-9 rounded-xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20" title="React.js">
                     <ReactIcon />
                   </div>
-                  <div className="w-9 h-9 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/20">
+                  <div className="w-9 h-9 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/20" title="Node.js">
                     <NodeIcon />
                   </div>
                 </div>
 
-                {/* Featured Badge */}
-                {project.featured && (
-                  <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-amber/20 bg-amber/5 text-amber text-xs font-semibold">
-                    <Star size={12} className="fill-current" />
-                    <span>Featured</span>
-                  </div>
-                )}
+                {/* Metadata Badges */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.category && (
+                    <span className="px-3 py-1 rounded-full border border-primary/25 bg-primary/5 text-primary text-xs font-semibold">
+                      {project.category}
+                    </span>
+                  )}
+                  {project.year && (
+                    <span className="px-3 py-1 rounded-full border border-surface-500/20 bg-surface-700/40 text-text-300 text-xs font-mono font-semibold">
+                      {project.year}
+                    </span>
+                  )}
+                  {project.featured && (
+                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-amber/25 bg-amber/5 text-amber text-xs font-semibold">
+                      <Star size={12} className="fill-current" />
+                      <span>Featured</span>
+                    </div>
+                  )}
+                </div>
               </div>
 
+              {/* Stylized Browser Mockup Bar */}
+              {project.previewLabel && (
+                <a
+                  href={project.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-6 rounded-2xl border border-surface-500/20 bg-surface-800/60 overflow-hidden block group hover:border-primary/40 transition-colors"
+                >
+                  <div className="flex items-center justify-between px-4 py-2.5 border-b border-surface-500/15 bg-surface-700/30">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                    </div>
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-900/60 border border-surface-500/15 text-[11px] font-mono text-text-400 group-hover:text-primary transition-colors max-w-[75%] truncate">
+                      <Globe size={11} className="text-emerald-400 shrink-0" />
+                      <span className="truncate">{project.previewLabel}</span>
+                    </div>
+                    <ExternalLink size={13} className="text-text-400 group-hover:text-primary transition-colors shrink-0" />
+                  </div>
+                  {project.subtitle && (
+                    <div className="px-4 py-3 flex items-center justify-between gap-3 bg-gradient-to-r from-primary/5 via-transparent to-cyan-500/5">
+                      <span className="text-xs font-semibold text-text-200">{project.subtitle}</span>
+                      <span className="text-[11px] font-semibold text-primary shrink-0">Open Live Site ↗</span>
+                    </div>
+                  )}
+                </a>
+              )}
+
               {/* Title & Description */}
-              <div className="mb-8">
-                <h3 className="text-2xl font-bold text-text-100 mb-3">
+              <div className="mb-6">
+                <h3 className="text-2xl font-bold text-text-100 mb-2.5">
                   {project.title}
                 </h3>
-                <p className="text-text-400 text-sm leading-relaxed max-w-4xl">
+                <p className="text-text-400 text-sm leading-relaxed max-w-4xl mb-4">
                   {project.description}
                 </p>
+
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2">
+                  {project.features.slice(0, 4).map((feature, idx) => {
+                    const [heading, detail] = feature.split(": ");
+                    return (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs text-text-300 bg-surface-700/25 border border-surface-500/10 rounded-xl px-3 py-2.5"
+                      >
+                        <Check size={14} className="text-primary mt-0.5 flex-shrink-0" />
+                        <span>
+                          {detail ? (
+                            <>
+                              <strong className="text-text-100">{heading}:</strong> {detail}
+                            </>
+                          ) : (
+                            feature
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
 
               {/* Actions & Tech tags row */}
@@ -157,9 +233,9 @@ export default function Projects() {
 
                   <button
                     onClick={() => setActiveProject(project)}
-                    className="text-text-400 hover:text-text-200 text-xs font-semibold ml-2 transition-colors cursor-pointer bg-transparent border-none outline-none"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl glass border-surface-500/20 text-text-200 hover:text-primary hover:border-primary/40 text-xs font-bold transition-all duration-200 cursor-pointer"
                   >
-                    Details →
+                    View Details →
                   </button>
                 </div>
               </div>

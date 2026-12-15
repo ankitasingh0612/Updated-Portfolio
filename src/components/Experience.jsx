@@ -7,9 +7,9 @@ export default function Experience() {
   return (
     <section id="experience" className="py-20 border-t border-surface-600/10">
       <div className="max-w-4xl mx-auto px-5">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-primary font-bold text-xs uppercase tracking-wider block mb-2">Professional Experience</span>
-          <h2 className="text-3xl font-extrabold text-text-100 tracking-tight mb-4">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="section-eyebrow mb-3">Professional Experience</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-text-100 tracking-tight mb-3">
             Internships & Roles
           </h2>
           <p className="text-text-400 text-sm">
