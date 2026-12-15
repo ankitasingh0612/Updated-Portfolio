@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Mail, FileText, ArrowRight, ChevronDown, GraduationCap, Code2, Rocket, Award, Terminal } from "lucide-react";
+import { Mail, FileText, ArrowRight, ChevronDown, GraduationCap, Code2, Rocket, Award, Terminal, Sparkles } from "lucide-react";
 import { Github, Linkedin } from "./Icons";
 import { pm, bm } from "../portfolioData";
+import ankitaProfile from "../assets/ankita-avatar.png";
 
 const FOCUS_PHRASES = [
   "Full-Stack MERN Applications",
@@ -11,7 +12,7 @@ const FOCUS_PHRASES = [
   "Clean Web & Python Solutions"
 ];
 
-export default function Hero() {
+export default function Hero({ onOpenQuickView }) {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [typedText, setTypedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -54,12 +55,26 @@ export default function Hero() {
       />
 
       <div className="max-w-4xl mx-auto px-5 text-center relative z-10">
+        {/* Profile Portrait */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-5 rounded-full p-[3px] bg-gradient-to-tr from-primary via-cyan-400 to-violet shadow-xl shadow-primary/20"
+        >
+          <img
+            src={ankitaProfile}
+            alt="Ankita Singh"
+            className="w-full h-full rounded-full object-cover object-center bg-surface-800"
+          />
+        </motion.div>
+
         {/* Active Availability Badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-primary/25 bg-primary/5 text-primary text-xs font-semibold uppercase tracking-wider mb-6"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-primary/25 bg-primary/5 text-primary text-xs font-semibold uppercase tracking-wider mb-5"
         >
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -166,6 +181,14 @@ export default function Hero() {
           >
             View CV <FileText size={16} />
           </a>
+
+          <button
+            type="button"
+            onClick={onOpenQuickView}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl glass border-violet/30 text-text-100 text-sm font-bold hover:border-violet/60 hover:bg-violet/10 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <Sparkles size={15} className="text-violet" /> Quick Summary
+          </button>
 
           <a
             href="#contact"

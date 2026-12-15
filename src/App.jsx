@@ -2,7 +2,11 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp, CheckCircle2 } from "lucide-react";
 import Navbar from "./components/Navbar";
+import SpotlightBackground from "./components/SpotlightBackground";
+import CommandPalette from "./components/CommandPalette";
+import RecruiterModal from "./components/RecruiterModal";
 import Hero from "./components/Hero";
+import TechMarquee from "./components/TechMarquee";
 import About from "./components/About";
 import Services from "./components/Services";
 import Skills from "./components/Skills";
@@ -19,6 +23,8 @@ export default function App() {
   const [theme, setTheme] = useState("dark");
   const [toastMessage, setToastMessage] = useState("");
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [quickViewOpen, setQuickViewOpen] = useState(false);
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
@@ -34,9 +40,17 @@ export default function App() {
     const onScroll = () => {
       setShowScrollTop(window.scrollY > 450);
     };
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     };
   }, []);
@@ -50,17 +64,39 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-900 text-text-200 selection:bg-primary/20 selection:text-primary transition-colors duration-300">
-      <Navbar theme={theme} setTheme={setTheme} />
+    <div className="min-h-screen bg-surface-900 text-text-200 selection:bg-primary/20 selection:text-primary transition-colors duration-300 relative">
+      <SpotlightBackground />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Hero />
-        <About />
+      <Navbar
+        theme={theme}
+        setTheme={setTheme}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
+
+      <CommandPalette
+        isOpen={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        theme={theme}
+        setTheme={setTheme}
+        onNotify={showToast}
+        onOpenQuickView={() => setQuickViewOpen(true)}
+      />
+
+      <RecruiterModal
+        isOpen={quickViewOpen}
+        onClose={() => setQuickViewOpen(false)}
+        onNotify={showToast}
+      />
+
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <Hero onOpenQuickView={() => setQuickViewOpen(true)} />
+        <TechMarquee />
+        <About onNotify={showToast} />
         <Services />
         <Skills />
         <Resumes />
         <Experience />
-        <Projects />
+        <Projects onNotify={showToast} />
         <Certifications />
         <Education />
         <Achievements />

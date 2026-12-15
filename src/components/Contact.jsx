@@ -27,6 +27,19 @@ export default function Contact({ onNotify }) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const subjectPresets = [
+    "Full-Time Developer Role",
+    "Internship Opportunity",
+    "Web Development Project",
+    "Collaboration"
+  ];
+
+  const handleCopyMessage = () => {
+    const summary = `To: ${pm.email}\nSubject: ${formData.subject || "Portfolio Inquiry"}\nFrom: ${formData.name || "-"} (${formData.email || "-"})\n\n${formData.message || ""}`;
+    navigator.clipboard.writeText(summary);
+    onNotify?.("Message details copied to clipboard!");
+  };
+
   return (
     <section id="contact" className="py-20 border-t border-surface-600/10">
       <div className="max-w-6xl mx-auto px-5">
@@ -150,8 +163,27 @@ export default function Contact({ onNotify }) {
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-text-400 uppercase tracking-wider">Subject</label>
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold text-text-400 uppercase tracking-wider block">Subject</label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {subjectPresets.map((preset) => {
+                      const active = formData.subject === preset;
+                      return (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, subject: preset })}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                            active
+                              ? "bg-primary/15 border-primary/40 text-primary"
+                              : "bg-surface-800/50 border-surface-600/30 text-text-400 hover:text-text-100 hover:border-primary/30"
+                          }`}
+                        >
+                          {preset}
+                        </button>
+                      );
+                    })}
+                  </div>
                   <input
                     required
                     type="text"
@@ -176,19 +208,29 @@ export default function Contact({ onNotify }) {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={submitted}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary-light transition-all duration-200 shadow-md disabled:opacity-50 cursor-pointer"
-                >
-                  {submitted ? (
-                    "Opening Your Email App — Thank You!"
-                  ) : (
-                    <>
-                      Send Message <Send size={15} />
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="submit"
+                    disabled={submitted}
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary-light transition-all duration-200 shadow-md disabled:opacity-50 cursor-pointer"
+                  >
+                    {submitted ? (
+                      "Opening Your Email App — Thank You!"
+                    ) : (
+                      <>
+                        Send Message <Send size={15} />
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyMessage}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg glass border-surface-500/25 text-text-200 hover:text-primary hover:border-primary/40 text-sm font-semibold transition-all duration-200 cursor-pointer"
+                    title="Copy formatted message if mail app is not configured"
+                  >
+                    <Copy size={15} /> Copy Message
+                  </button>
+                </div>
               </form>
             </div>
           </div>

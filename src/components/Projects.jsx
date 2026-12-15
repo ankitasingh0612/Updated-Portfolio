@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Star, X, Check, Globe } from "lucide-react";
+import { ExternalLink, Star, X, Check, Globe, Copy } from "lucide-react";
 import { Github } from "./Icons";
 import { gm } from "../portfolioData";
 
@@ -43,8 +43,25 @@ function NodeIcon() {
   );
 }
 
-export default function Projects() {
+export default function Projects({ onNotify }) {
   const [activeProject, setActiveProject] = useState(null);
+  const [selectedTech, setSelectedTech] = useState("All");
+
+  const techFilters = useMemo(() => {
+    const allTech = new Set();
+    gm.forEach((p) => p.tech.forEach((t) => allTech.add(t)));
+    return ["All", ...Array.from(allTech)];
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    if (selectedTech === "All") return gm;
+    return gm.filter((p) => p.tech.includes(selectedTech));
+  }, [selectedTech]);
+
+  const copyLiveLink = (link, title) => {
+    navigator.clipboard.writeText(link);
+    onNotify?.(`Copied ${title} live link!`);
+  };
 
   useEffect(() => {
     if (!activeProject) return;
@@ -71,7 +88,7 @@ export default function Projects() {
   return (
     <section id="projects" className="py-20 border-t border-surface-600/10">
       <div className="max-w-5xl mx-auto px-5">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="section-eyebrow mb-3">Featured Projects</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-text-100 tracking-tight mb-3">
             Real-world websites I've designed and built
@@ -81,6 +98,26 @@ export default function Projects() {
           </p>
         </div>
 
+        {/* Interactive Tech Filter */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          {techFilters.map((tech) => {
+            const active = selectedTech === tech;
+            return (
+              <button
+                key={tech}
+                onClick={() => setSelectedTech(tech)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ${
+                  active
+                    ? "bg-primary text-white border-primary shadow-md shadow-primary/20"
+                    : "glass border-surface-500/20 text-text-300 hover:text-primary hover:border-primary/40"
+                }`}
+              >
+                {tech}
+              </button>
+            );
+          })}
+        </div>
+
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -88,7 +125,7 @@ export default function Projects() {
           variants={containerVariants}
           className="space-y-10"
         >
-          {gm.map((project) => (
+          {filteredProjects.map((project) => (
             <motion.div
               key={project.id}
               variants={cardVariants}
@@ -230,6 +267,16 @@ export default function Projects() {
                   >
                     <Github size={14} /> Code
                   </a>
+
+                  {project.liveLink && (
+                    <button
+                      onClick={() => copyLiveLink(project.liveLink, project.title)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl glass border-surface-500/20 text-text-300 hover:text-primary hover:border-primary/40 text-xs font-bold transition-all duration-200 cursor-pointer"
+                      title="Copy Live Demo URL"
+                    >
+                      <Copy size={13} /> Copy Link
+                    </button>
+                  )}
 
                   <button
                     onClick={() => setActiveProject(project)}

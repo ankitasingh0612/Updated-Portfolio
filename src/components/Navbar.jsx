@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Moon, Sun, Menu, X, ArrowUpRight, FileText } from "lucide-react";
+import { Moon, Sun, Menu, X, ArrowUpRight, FileText, Search } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ym, pm } from "../portfolioData";
 
-export default function Navbar({ theme, setTheme }) {
+export default function Navbar({ theme, setTheme, onOpenPalette }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -114,7 +114,23 @@ export default function Navbar({ theme, setTheme }) {
           </ul>
 
           {/* Controls */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={onOpenPalette}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all duration-200 cursor-pointer ${
+                theme === "light"
+                  ? "border-primary/20 text-gray-600 hover:text-primary hover:bg-primary/10"
+                  : "border-surface-600/50 text-text-300 hover:text-text-100 hover:bg-surface-700/50"
+              }`}
+              aria-label="Quick search (Ctrl+K)"
+              title="Quick search (Ctrl+K)"
+            >
+              <Search size={15} />
+              <span className="hidden xl:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-700/40 text-text-400">
+                Ctrl K
+              </span>
+            </button>
+
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className={`p-2 rounded-lg border transition-all duration-200 cursor-pointer ${

@@ -1,9 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { User, MapPin, CheckCircle2 } from "lucide-react";
+import { MapPin, CheckCircle2 } from "lucide-react";
 import { pm } from "../portfolioData";
+import ankitaProfile from "../assets/ankita-avatar.png";
+import DeveloperConsole from "./DeveloperConsole";
 
-export default function About() {
+export default function About({ onNotify }) {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -74,13 +76,17 @@ export default function About() {
             variants={itemVariants}
             className="lg:col-span-5 glass-card p-6 sm:p-8 rounded-2xl border-surface-500/20"
           >
-            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-surface-600/10">
-              <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
-                <User size={19} />
+            <div className="flex items-center gap-4 mb-6 pb-5 border-b border-surface-600/10">
+              <div className="w-20 h-20 rounded-2xl p-[2px] bg-gradient-to-tr from-primary to-cyan-400 shrink-0 shadow-md shadow-primary/15">
+                <img
+                  src={ankitaProfile}
+                  alt={pm.name}
+                  className="w-full h-full rounded-[14px] object-cover object-center bg-surface-800"
+                />
               </div>
               <div>
-                <h3 className="text-base font-bold text-text-100">Profile & Quick Facts</h3>
-                <p className="text-xs text-text-400">Snapshot & direct details</p>
+                <h3 className="text-base font-bold text-text-100">{pm.name}</h3>
+                <p className="text-xs text-primary font-semibold">Profile & Quick Facts</p>
               </div>
             </div>
 
@@ -110,6 +116,8 @@ export default function About() {
             </div>
           </motion.div>
         </motion.div>
+
+        <DeveloperConsole onNotify={onNotify} />
       </div>
     </section>
   );
